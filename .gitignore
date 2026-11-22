@@ -1,7 +1,4 @@
 # Environment files (exclude all .env variants except safe example)
-.env
-.env.*
-.env*
 !.env.example
 
 # Dependencies
@@ -38,8 +35,6 @@ Thumbs.db
 # IDEs & Editor configurations
 /.idea
 .idea/
-/.vscode
-.vscode/
 /.fleet
 /.nova
 /.zed
@@ -51,3 +46,4 @@ Homestead.yaml
 # Hosting provider local artifacts
 .vercel/
 supabase/.temp/
+config.bat
