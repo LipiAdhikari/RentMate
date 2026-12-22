@@ -95,11 +95,12 @@ return [
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
-            'search_path' => 'public',
+            'search_path' => env('DB_SEARCH_PATH', 'public'),
             'sslmode' => env('DB_SSLMODE', 'require'),
             'options' => [
-                PDO::ATTR_PERSISTENT => true,
-                PDO::ATTR_EMULATE_PREPARES => true,
+                PDO::ATTR_PERSISTENT => (bool) env('DB_PERSISTENT', true),
+                // Emulated prepares send booleans as integers, which Postgres rejects.
+                PDO::ATTR_EMULATE_PREPARES => (bool) env('DB_EMULATE_PREPARES', false),
                 PDO::ATTR_TIMEOUT => 30,
             ],
         ],

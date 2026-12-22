@@ -2,7 +2,7 @@
 
 A modern, robust web application built with **PHP 8.2+**, **Laravel 12**, **MySQL / PostgreSQL**, **Tailwind CSS**, and **Blade** designed for tenants to maintain accurate records of monthly rent, electricity bills, water bills, multi-installment payments, outstanding balances, Bikram Sambat (BS) Nepali calendar tracking, and historical rental archives.
 
-- **Live Application**: [https://rentmate-web-production-f9977f93.up.railway.app](https://rentmate-web-production-f9977f93.up.railway.app)
+- **Live Application**: [https://rentmate.lipiadhikari.com.np](https://rentmate.lipiadhikari.com.np)
 - **Repository**: [https://github.com/LipiAdhikari/RentMate](https://github.com/LipiAdhikari/RentMate)
 
 ---
@@ -136,7 +136,7 @@ RentMate uses normalized tables with multi-tenant scoping and `DECIMAL(10,2)` fi
 - **Charts**: Chart.js v4
 - **Icons**: Lucide Icons
 - **PDF Generation**: `barryvdh/laravel-dompdf`
-- **Deployment Platform**: Railway (Nixpacks build system, automated database migrations, managed MySQL)
+- **Deployment Platform**: Render (Docker, automated database migrations, managed PostgreSQL)
 
 ---
 
@@ -208,16 +208,13 @@ Visit `http://localhost:8000` in your web browser. Default test account:
 
 ---
 
-## ☁️ Deployment Overview (Railway)
+## ☁️ Deployment Overview (Render)
 
-RentMate is configured for zero-downtime deployment on **Railway**:
-- **Build Configuration**: Defined in `nixpacks.toml`:
-  - Installs PHP 8.2, Composer, Node.js, and required extensions (`pdo_mysql`, `mbstring`, `bcmath`, `gd`).
-  - Automatically runs `composer install --optimize-autoloader --no-dev`.
-  - Runs `npm install && npm run build`.
-  - Automatically executes `php artisan migrate --force` and optimization commands on release.
-- **Database**: Managed MySQL service on Railway connected via standard private environment variables (`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
-- **Web Server**: Apache / PHP built-in worker with proxy headers trusted for SSL termination.
+RentMate runs on **Render**, configured by `render.yaml`:
+- **Build**: `Dockerfile` installs the PHP packages and builds the CSS/JS.
+- **Startup**: `docker/start.sh` prepares the database, runs the migrations and starts Apache.
+- **Database**: Render PostgreSQL shared with SchoolSphere. RentMate's tables live in their own `rentmate` schema (`DB_SEARCH_PATH`).
+- **Updates**: automatic deploys are off. After pushing, choose **Manual Deploy** in Render.
 
 ---
 

@@ -15,7 +15,7 @@ class EnsureAppKey
     {
         if (! config('app.key')) {
             return response()->view('errors.500', [
-                'message' => 'Application key (APP_KEY) is not configured. Please set APP_KEY in your Railway environment variables.',
+                'message' => 'Application key (APP_KEY) is not configured. Please set APP_KEY in the hosting environment variables.',
                 'details' => config('app.debug') ? null : null,
             ], 500);
         }

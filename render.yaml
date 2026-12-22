@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: rentmate
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: "off"
+    healthCheckPath: /up
+    domains:
+      - rentmate.lipiadhikari.com.np
+    envVars:
+      - key: APP_NAME
+        value: RentMate
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        value: https://rentmate.lipiadhikari.com.np
+      - key: APP_KEY
+        generateValue: true
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: DB_CONNECTION
+        value: pgsql
+      # Render allows one free database, so RentMate shares SchoolSphere's and
+      # keeps its tables in a separate schema.
+      - key: DB_SEARCH_PATH
+        value: rentmate
+      - key: DB_PERSISTENT
+        value: "false"
+      - key: DB_SSLMODE
+        value: prefer
+      - key: DB_URL
+        fromDatabase:
+          name: schoolsphere-db-ybzp
+          property: connectionString

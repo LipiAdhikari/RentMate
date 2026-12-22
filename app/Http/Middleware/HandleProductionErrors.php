@@ -41,7 +41,7 @@ class HandleProductionErrors
             // If APP_KEY is missing, show specific error
             if (! config('app.key')) {
                 return response()->view('errors.500', [
-                    'message' => 'Application key (APP_KEY) is not configured. Please set APP_KEY in your Railway environment variables.',
+                    'message' => 'Application key (APP_KEY) is not configured. Please set APP_KEY in the hosting environment variables.',
                     'showDetails' => false,
                 ], 500);
             }
@@ -49,7 +49,7 @@ class HandleProductionErrors
             // If it's a database error
             if ($e instanceof QueryException) {
                 return response()->view('errors.500', [
-                    'message' => 'Database connection error. Please check your Supabase connection settings in Railway Variables.',
+                    'message' => 'Database connection error. Please try again shortly.',
                     'details' => config('app.debug') ? $e->getMessage() : null,
                     'showDetails' => config('app.debug'),
                 ], 500);
